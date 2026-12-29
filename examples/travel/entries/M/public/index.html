@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#14394a">
+<title>风鲸邮局 · 双人海岛旅行</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='5' width='36' height='30' rx='6' fill='%23ed5237'/%3E%3Cpath d='M5 10l15 13 15-13' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/travel.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="4"/><path d="M3 9l13 10 13-10"/></symbol>
+  <symbol id="music" viewBox="0 0 32 32"><path d="M4 12h5l7-7v22l-7-7H4zM21 11q5 5 0 10M25 6q10 10 0 20"/></symbol>
+  <symbol id="mute" viewBox="0 0 32 32"><path d="M4 12h5l7-7v22l-7-7H4zM22 12l7 8m0-8l-7 8"/></symbol>
+  <symbol id="map" viewBox="0 0 32 32"><path d="M3 7l9-4 9 4 8-4v22l-8 4-9-4-9 4zm9-4v22m9-18v22"/></symbol>
+  <symbol id="help" viewBox="0 0 32 32"><path d="M9 10c0-9 15-10 15-1 0 6-8 6-8 11m0 6v1"/></symbol>
+  <symbol id="friends" viewBox="0 0 32 32"><circle cx="11" cy="11" r="6"/><path d="M1 27c0-12 20-12 20 0M22 6c7-1 8 10 0 10m2 4c5 0 7 4 7 7"/></symbol>
+  <symbol id="cross" viewBox="0 0 32 32"><path d="M8 8l16 16M24 8L8 24"/></symbol>
+  <symbol id="arrow" viewBox="0 0 32 32"><path d="M3 16h25m-10-9 10 9-10 9"/></symbol>
+  <symbol id="pic" viewBox="0 0 32 32"><path d="M4 9h6l2-4h8l2 4h6q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V11q0-2 2-2z"/><circle cx="16" cy="17" r="6"/></symbol>
+</svg>
+<canvas id="ocean" aria-label="风鲸邮局的海岛世界"></canvas>
+<div class="fade" id="shade"></div>
+<div id="edge" hidden></div>
+<main id="home">
+  <div class="brand">
+    <div class="eyebrow"><i></i>鲸湾群岛　·　双人旅行<i></i></div>
+    <h1 aria-label="风鲸邮局"><span>风</span><span>鲸</span><span>邮</span><span>局</span></h1>
+    <p>带上一位朋友，去海的那头寄封信。</p>
+  </div>
+  <form id="ticket">
+    <div class="ticket-top">
+      <svg><use href="#mail"/></svg>
+      <b>双人船票</b><em>01 — 02</em>
+    </div>
+    <label for="nickname">怎么称呼你<input id="nickname" maxlength="9" autocomplete="off" value="海风" spellcheck="false"></label>
+    <label for="room">六位房号<input id="room" maxlength="6" placeholder="留空开新房" autocomplete="off" spellcheck="false" autocapitalize="characters"></label>
+    <button data-join type="submit"><span>开房出发</span><svg><use href="#arrow"/></svg></button>
+    <div class="tip" id="welcome">可先一个人逛逛，进房后邀请朋友</div>
+  </form>
+</main>
+<section id="play" hidden>
+  <div id="signs"></div>
+  <div id="goal">
+    <div class="topline"><b id="location"></b><div class="journey"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div id="mission"></div>
+    <div id="mate"></div>
+  </div>
+  <div id="inviteHint" hidden>点房号，把船票发给朋友 ↑</div>
+  <div id="alarm" hidden><strong></strong><span></span></div>
+  <div id="prompt" hidden><div id="helpLine"></div><div id="meter"><i></i></div></div>
+  <div id="toast" hidden></div>
+  <div class="hotkeys"><kbd>WASD</kbd> 移动　<kbd>Shift</kbd> 跑　<kbd>空格</kbd> 跳　<kbd>E</kbd> 互动　<kbd>F</kbd> 招手　拖动看风景　<kbd>C</kbd> 回正</div>
+  <div id="touch">
+    <div id="stick"><i></i></div>
+    <div id="fingers">
+      <button data-code="KeyF">招手</button>
+      <button data-center>回正</button>
+      <button data-code="Space">跳跃</button>
+      <button data-code="KeyE">互动</button>
+    </div>
+  </div>
+</section>
+<nav id="tools">
+  <button id="invite" aria-label="邀请朋友" hidden><svg><use href="#friends"/></svg><b></b></button>
+  <button id="journal" title="旅行地图 M" aria-label="旅行地图" hidden><svg><use href="#map"/></svg></button>
+  <button id="sound" title="海岛音效" aria-label="海岛音效"><svg><use href="#music"/></svg></button>
+  <button id="guide" title="旅行指南" aria-label="旅行指南"><svg><use href="#help"/></svg></button>
+</nav>
+<section id="finale" hidden>
+  <div class="edition"><div>鲸湾群岛 · 望灯岛</div><h2>我们把信送到了！</h2></div>
+  <div class="memory">
+    <div><b id="duo"></b><small id="record"></small></div><div class="stamp">风鲸邮局<br><strong>已投递</strong></div>
+    <div class="endButtons">
+      <button id="download"><svg><use href="#pic"/></svg>保存明信片</button>
+      <button id="again">再去一次</button>
+    </div>
+  </div>
+</section>
+<div id="modals" hidden>
+  <article>
+    <button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+    <div id="boarding" hidden>
+      <h2>留给朋友的船票</h2>
+      <p id="boardingStatus"></p>
+      <div id="code"></div>
+      <p>朋友连上同一局域网，用浏览器打开下方地址，点一次「进房」即可。</p>
+      <input id="link" readonly aria-label="房间邀请地址">
+      <button id="copy">复制邀请链接</button>
+      <small id="lanTip"></small>
+    </div>
+    <div id="manual" hidden>
+      <h2>海鹦旅行指南</h2>
+      <p>你们有一封要投进望灯岛红邮筒的信。见到金色的风环，记得从中间穿过去！</p>
+      <dl>
+        <dt>走走看看</dt><dd>WASD 或方向键移动，Shift 跑，空格跳。拖画面转向，滚轮拉近，C 回正。</dd>
+        <dt>跟上朋友</dt><dd>F 招手，M 看两人地图。认准红帽和蓝帽，分头走也能找到彼此。</dd>
+        <dt>搭把手</dt><dd>走到发光标记旁按住 E。落水前抓紧绳子，按画面提示分工。</dd>
+        <dt>手机操作</dt><dd>左手推摇杆，右手拖画面。把摇杆推到底就能跑。</dd>
+      </dl>
+      <p class="footnote">刷新可回原房。两人都离线后，船票保留 15 分钟。</p>
+    </div>
+    <div id="chart" hidden>
+      <h2>鲸湾群岛手记</h2>
+      <div class="mapbox">
+        <svg viewBox="0 0 320 340" role="img" aria-label="两人所在位置">
+          <path d="M17 65q12-8 24 0t24 0 M208 188q12-8 24 0t24 0 M38 164q12-8 24 0t24 0 M267 97l8-14 9 14Z" fill="none" stroke="#fcf7d9" stroke-width="2.5"/>
+          <g fill="#99bd58" stroke="#ffe8a4" stroke-width="5">
+            <path d="M88 300q3-25 32-24t29 25q3 24-27 24t-34-25"/>
+            <path d="M67 227Q62 200 93 196T158 196Q185 227 154 244T102 249Q63 249 67 227Z"/>
+            <ellipse cx="120" cy="151" rx="32" ry="19"/>
+            <ellipse cx="120" cy="39" rx="49" ry="27"/>
+          </g>
+          <path d="M120 300V244Q78 222 120 196V148Q50 104 120 39" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/>
+          <ellipse fill="#58afb4" cx="120" cy="224" rx="13" ry="10"/>
+          <g font-size="14" font-weight="900" fill="#194552">
+            <text x="186" y="43">望灯岛 · 投信</text><text x="176" y="155">乘风台 · 滑翔</text>
+            <text x="193" y="224">双岔岛 · 花坡</text><text x="8" y="223">潮音洞</text><text x="174" y="308">起风湾 · 升桥</text>
+          </g>
+          <g id="pins" stroke="#fff" stroke-width="2"><circle r="7" fill="#ea4d32"/><circle r="7" fill="#116b96"/></g>
+        </svg>
+      </div>
+      <p id="journalText"></p>
+      <small>红帽和蓝帽各是一位旅人，地图上方是北。</small>
+    </div>
+  </article>
+</div>
+<div id="connection" hidden></div>
+<script type="module" src="/client.mjs"></script>
+</body>
+</html>

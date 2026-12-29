@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#183c45">
+<title>乘风见鲸 · 两个人的云海旅行</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./trip.css">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="defs">
+ <defs>
+  <symbol id="whale" viewBox="0 0 80 46">
+   <path d="M3 24C11 6 30 6 42 14Q59 25 64 13Q55 10 56 2Q67 3 69 11Q73 5 79 6Q78 16 69 17Q65 33 47 37Q37 39 25 36L35 31Q24 34 18 34Q6 33 3 24Z" fill="currentColor" stroke="none"/>
+   <circle cx="15" cy="22" r="2" fill="#163c47" stroke="none"/>
+   <path d="M25 33Q36 28 46 29Q40 42 24 43Q29 38 25 33" fill="currentColor" stroke="none"/>
+   <path d="M28 7Q25 2 21 4M31 6Q35 0 38 2" fill="none" stroke-width="2.6"/>
+  </symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19"/></symbol>
+  <symbol id="dice" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 15-5l2 2M21 14a9 9 0 0 1-15 5l-2-2M15 7h5V2M9 17H4v5"/></symbol>
+  <symbol id="invite" viewBox="0 0 24 24"><path d="M9 8h-3a5 5 0 0 0 0 10h4l3-3M15 16h3a5 5 0 0 0 0-10h-4l-3 3M8 12h8"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3 3 0 1 1 5 2.2L12 13v.5M12 16.8v.2"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3 6h5l1-2h6l1 2h5v14H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3Q9 0 13 4T21 4V15Q17 17 13 14T5 14"/></symbol>
+  <symbol id="feather" viewBox="0 0 24 24"><path d="M3 22 15 10M7 18Q4 9 12 5L22 2L19 11L13 13H18Q14 19 7 18Z"/></symbol>
+  <symbol id="jump" viewBox="0 0 24 24"><path d="m4 12 8-8 8 8M12 5v15M6 21h12"/></symbol>
+  <symbol id="mount" viewBox="0 0 32 32"><path d="m1 26 11-20 5 9 4-6 10 17zM7 16l5 1 3-4M21 21l-4-6"/></symbol>
+ </defs>
+</svg>
+<canvas id="world" aria-label="云海山路"></canvas>
+<div id="shading"></div>
+<div id="tension"></div>
+
+<main id="welcome">
+  <header><svg><use href="#whale"/></svg>云海徒步社 <i></i> 双人联机</header>
+  <div class="poster">
+    <h1>乘风<span>见鲸</span></h1>
+    <p>听说，山顶的鲸会从云里跃出来。</p>
+  </div>
+  <form id="ticket" autocomplete="off">
+    <div class="ticket-cap"><b>双人登山票</b><span>暖风营地</span><svg><use href="#go"/></svg><span>见鲸峰</span></div>
+    <div class="fields">
+      <label>你的昵称<input id="nickname" value="背包客" aria-label="你的昵称" maxlength="9" spellcheck="false"></label>
+      <label>房间码<span class="codebox"><input id="code" maxlength="6" aria-label="六位房间码" inputmode="text" autocapitalize="characters" spellcheck="false"><button type="button" id="shuffle" title="换个房间码" aria-label="生成新房间码"><svg><use href="#dice"/></svg></button></span></label>
+    </div>
+    <button type="submit" data-join class="primary"><span>出发</span><svg><use href="#go"/></svg></button>
+    <div id="joinNote" role="status">新房间自动创建 · 填朋友的房间码即可加入</div>
+  </form>
+  <div id="edition"><em>01</em><span>暖风营地<small>云鲸洄游季</small></span></div>
+</main>
+
+<section id="hud" hidden>
+  <div class="objective glass">
+    <div class="kicker"><svg><use href="#mount"/></svg><span id="stage">暖风营地</span><span class="trailbar"><i></i><i></i><i></i><i></i><i></i></span></div>
+    <strong id="mission"></strong><div id="tip"></div>
+    <div id="charge" hidden><i></i></div>
+  </div>
+  <div id="tools">
+    <button id="roomBtn" class="glass"><small>邀请</small><b></b><svg><use href="#invite"/></svg></button>
+    <button id="audioBtn" class="glass circle" aria-label="开关音效"><svg><use href="#sound"/></svg></button>
+    <button id="helpBtn" class="glass circle" aria-label="玩法和操作"><svg><use href="#help"/></svg></button>
+  </div>
+  <div id="team" class="glass"><i></i><span></span></div>
+  <div id="markers">
+    <div class="pin" id="pinA"></div><div class="pin" id="pinB"></div>
+    <div class="pin name" id="pal"></div><div class="pin call" id="speech"></div>
+  </div>
+  <div id="loot" hidden><span><svg><use href="#feather"/></svg><b></b></span><span hidden><svg><use href="#whale"/></svg>幼鲸同行</span></div>
+  <div id="relay" hidden><div id="relayTitle"></div><div id="beats"><i></i><i></i><i></i><i></i><i></i></div><div id="relayTip"></div></div>
+  <div id="prompt" hidden><button id="use" data-key="KeyE"><kbd>E</kbd><b></b></button><div id="promptHint"></div></div>
+  <div class="keys glass"><kbd>WASD</kbd> 移动<span>拖动看景</span><kbd>空格</kbd> 跳跃 <kbd>Q</kbd> 招手 <kbd>C</kbd> 回正</div>
+  <div id="touch">
+    <div id="stick"><span></span></div>
+    <button class="glass circle" data-key="KeyQ">招手</button>
+    <button class="glass circle" data-key="Space"><svg><use href="#jump"/></svg></button>
+    <button class="glass circle" id="center">回正</button>
+  </div>
+</section>
+<section id="memory" hidden>
+  <div class="corners"></div>
+  <button id="returnHome" class="glass">返回出发页</button>
+  <div class="title"><div><svg><use href="#camera"/></svg>见鲸峰 · 双人合影</div><h2>我们赶上了！</h2><p></p></div>
+  <div class="actions">
+    <button id="style" class="glass">换姿势</button>
+    <button id="save" class="primary"><svg><use href="#camera"/></svg>保存明信片</button>
+    <button id="again" class="glass">再走一趟</button>
+  </div>
+</section>
+<div id="notice" hidden role="status"></div>
+<div id="lost" hidden role="status">正在找回旅伴…</div>
+<div id="modal" hidden>
+ <div class="paper" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+   <button id="close" aria-label="关闭">×</button>
+   <h2 id="modalTitle"></h2>
+   <section id="share">
+     <p>把房间码或邀请链接发给同一局域网的朋友。</p>
+     <strong id="bigCode"></strong>
+     <input readonly id="url" aria-label="邀请链接">
+     <button class="primary" id="copy">复制邀请链接</button>
+     <p id="how"></p>
+   </section>
+   <section id="guide">
+    <p>相距不到 4 米时互相招手，可以击掌。相差约一秒穿过同一个金环，就能在明信片上留下同飞记录。</p>
+    <dl>
+     <dt>行走</dt><dd>WASD 或方向键，Shift 加速<br>手机拖动左下摇杆</dd>
+     <dt>看风景</dt><dd>拖动画面转向，滚轮调远近<br>C 回正，空格跳跃，Q 招手</dd>
+     <dt>互动</dt><dd>按 E 或点屏幕上的动作按钮<br>风轮要按住，救援轮流点按</dd>
+     <dt>飞行</dt><dd>起飞坪向前跑，自动张翼<br>左右穿金环，前后加速减速</dd>
+    </dl>
+    <p>刷新可回原座位。要换伙伴，另开一个新房间。</p>
+    <button class="primary" id="leave">返回出发页</button>
+   </section>
+ </div>
+</div>
+<div id="fatal" hidden role="alert"></div>
+<script type="module" src="./main.mjs"></script>
+</body>
+</html>
