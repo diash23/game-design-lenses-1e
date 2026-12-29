@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏设计艺术 · 英文第一版"
+  short_description: "从玩家体验出发，用第一版透镜构思玩法、诊断机制并安排原型试玩"
+  default_prompt: "请用 $game-design-lenses-1e 找出我这段玩法里最需要验证的假设，给出改法、原书依据和试玩方案。"
